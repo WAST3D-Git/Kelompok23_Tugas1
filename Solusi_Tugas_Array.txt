@@ -1,0 +1,71 @@
+#include <iostream>
+#include <limits>
+using namespace std;
+
+int main() {
+    int n;
+    double nilai[100];
+
+    cout << "Nama Kelompok: \n1. Nuril Akmal (2509106074)\n2. Muhammad Ihsan Rosadi (2509106081)\n3. Andi Muhammad Alarice Haekal (2509106083)\n";
+    cout << "\nProgram Pengolahan Nilai Mahasiswa Menggunakan Array 1 Dimensi\n";
+    cout << "\nMasukkan jumlah mahasiswa (maks 100): ";
+    cin >> n;
+
+    if (n <= 0 || n > 100) {
+        cout << "Jumlah mahasiswa tidak valid!" << endl;
+        return 0;
+    }
+
+    for (int i = 0; i < n; i++) {
+        while (true) {
+            cout << "Masukkan nilai mahasiswa ke-" << i + 1 << ": ";
+            cin >> nilai[i];
+
+            if (cin.fail()) {
+                cout << "Input harus berupa ANGKA!\n";
+                cin.clear();
+                cin.ignore(numeric_limits<streamsize>::max(), '\n');
+            }
+            else if (nilai[i] < 0 || nilai[i] > 100) {
+                cout << "Nilai harus di antara 0 sampai 100!\n";
+            }
+            else {
+                break;
+            }
+        }
+    }
+
+    cout << "\nDaftar Nilai Mahasiswa\n";
+    cout << "======================\n";
+
+    double total = 0;
+    double max = nilai[0];
+    double min = nilai[0];
+
+    for (int i = 0; i < n; i++) {
+        cout << "Mahasiswa ke-" << i + 1 << " : " << nilai[i];
+
+        if (nilai[i] >= 60) {
+            cout << " (LULUS)";
+        } else {
+            cout << " (TIDAK LULUS)";
+        }
+
+        cout << endl;
+
+        total += nilai[i];
+        if (nilai[i] > max) max = nilai[i];
+        if (nilai[i] < min) min = nilai[i];
+    }
+
+    double rata = total / n;
+
+    cout << "\nStatistik Nilai\n";
+    cout << "---------------\n";
+    cout << "Total nilai     : " << total << '\n';
+    cout << "Rata-rata nilai : " << rata << endl;
+    cout << "Nilai tertinggi : " << max << endl;
+    cout << "Nilai terendah  : " << min << endl;
+
+    return 0;
+}
