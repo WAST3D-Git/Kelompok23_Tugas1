@@ -3,49 +3,27 @@
 using namespace std;
 
 int main () {
-    int baris, kolom;
+    double a, b, c, d, determinan;
 
-    cout << "=== Program Analisis Matriks ===\n\n";
-    cout << "Masukkan jumlah baris: ";
-    cin >> baris;
-    cout << "Masukkan jumlah kolom: ";  
-    cin >> kolom;
-    cout << "\n";
+    cout << "=== Program Inversi Matriks 2x2 ===\n\n";
+    cout << "Masukkan elemen matriks 2x2:\n";
+    cout << "Baris 1, Kolom 1: "; cin >> a;
+    cout << "Baris 1, Kolom 2: "; cin >> b;
+    cout << "Baris 2, Kolom 1: "; cin >> c;
+    cout << "Baris 2, Kolom 2: "; cin >> d;
 
-    float matriks[baris][kolom];
-    float total = 0;
-
-    cout << "Masukkan elemen matriks:\n";
-    for (int i = 0; i < baris; i++) {
-        for (int j = 0; j < kolom; j++) {
-            cout << "Matriks[" << i << "][" << j << "]: ";
-            cin >> matriks[i][j];
-        }
-
-    }
-
-    float minVal = matriks[0][0];
-    float maxVal = matriks[0][0];
-
-    for (int i = 0; i < baris; i++) {
-        for (int j = 0; j < kolom; j++) {
-            if (matriks [i][j] > maxVal) {
-                maxVal = matriks[i][j];
-            }
-            if (matriks [i][j] > minVal) {
-                minVal = matriks[i][j];
-            }
-            total += matriks[i][j];
-          }
-    }
-
-    float rataRata = total / (baris * kolom);
+    determinan = (a * d) - (b * c);
 
     cout << fixed << setprecision(2);
-    cout << "\n--- Hasil Analisis Matriks ---\n";
-    cout << "Nilai maksimum: " << maxVal << "\n";
-    cout << "Nilai minimum: " << minVal << "\n";
-    cout << "Rata-rata nilai: " << rataRata << "\n";
+    cout << "\nDeterminan: " << determinan << "\n\n";
+
+    if (determinan == 0) {
+        cout << "Matriks tidak memiliki invers karena determinan adalah 0.\n";
+    } else {
+        cout << "Invers Matriks 2x2 adalah:\n";
+        cout << "| " << (d / determinan) << "  " << (-b / determinan) << " |\n";
+        cout << "| " << (-c / determinan) << "  " << (a / determinan) << " |\n";
+    }
 
     return 0;
 }
