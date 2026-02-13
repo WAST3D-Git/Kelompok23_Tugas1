@@ -1,29 +1,32 @@
 #include <iostream>
-#include <iomanip>
 using namespace std;
 
-int main () {
-    double a, b, c, d, determinan;
+bool cekTriplePythagoras(int a, int b, int c) {
+    if ((a * a) + (b * b) == (c * c)) {
+        return true;
+    }
+    return false;
+}
 
-    cout << "=== Program Inversi Matriks 2x2 ===\n\n";
-    cout << "Masukkan elemen matriks 2x2:\n";
-    cout << "Baris 1, Kolom 1: "; cin >> a;
-    cout << "Baris 1, Kolom 2: "; cin >> b;
-    cout << "Baris 2, Kolom 1: "; cin >> c;
-    cout << "Baris 2, Kolom 2: "; cin >> d;
+int main() {
+    int a, b, c;
 
-    determinan = (a * d) - (b * c);
+    cout << "=== Cek Triple Pythagoras ===\n\n";
+    cout << "Masukkan nilai a: "; cin >> a;
+    cout << "Masukkan nilai b: "; cin >> b;
+    cout << "Masukkan nilai c (sisi miring/terpanjang): "; cin >> c;
 
-    cout << fixed << setprecision(2);
-    cout << "\nDeterminan: " << determinan << "\n\n";
+    cout << "\n--- Hasil Perhitungan ---\n";
+    cout << "a^2 = " << a * a << "\n";
+    cout << "b^2 = " << b * b << "\n";
+    cout << "c^2 = " << c * c << "\n";
+    cout << a * a << " + " << b * b << " = " << (a * a) + (b * b) << "\n";
 
-    if (determinan == 0) {
-        cout << "Matriks tidak memiliki invers karena determinan adalah 0.\n";
+    if (cekTriplePythagoras(a, b, c)) {
+        cout << "\nKESIMPULAN: " << a << ", " << b << ", " << c << " ADALAH Triple Pythagoras.\n";
     } else {
-        cout << "Invers Matriks 2x2 adalah:\n";
-        cout << "| " << (d / determinan) << "  " << (-b / determinan) << " |\n";
-        cout << "| " << (-c / determinan) << "  " << (a / determinan) << " |\n";
+        cout << "\nKESIMPULAN: " << a << ", " << b << ", " << c << " BUKAN Triple Pythagoras.\n";
     }
 
     return 0;
-}
+} 
