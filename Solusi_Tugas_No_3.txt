@@ -1,0 +1,128 @@
+#include<iostream>
+#include<string>
+#include<limits>
+using namespace std;
+
+int main() {
+    int opsi;
+    cout << "=== Creator Array Multi Dimensi ===" << endl;
+
+    while(true) {
+        cout << "Pilih dimensi array (2/3)\t: ";
+        cin >> opsi;
+
+        if (cin.fail()) {
+            cout << "Input harus berupa angka" << endl;
+            cin.clear();
+            cin.ignore(numeric_limits<streamsize>::max(), '\n');
+        }
+        else if (opsi == 1) {
+            cout << "Terima kasih telah menggunakan program ini. Sampai jumpa!" << endl;
+            return 0;
+        }
+        else if(opsi != 2 && opsi != 3) {
+
+            cout << "Tolong masukkan input yang valid (2 atau 3).\nKetik 1 jika ingin mengakhiri program" << endl; 
+        }
+        else {
+            cout << "Memilih array " << opsi << " Dimensi" << endl;
+            break;
+        }
+    }
+
+    if(opsi == 2) {
+        int array2D[100][100]; 
+        int baris, kolom;
+
+        cout << "=== Array 2 Dimensi ===" << endl;
+        cout << "Masukkan jumlah Baris (batas 100)\t: ";
+        cin >> baris;
+        cout << "Masukkan jumlah Kolom (batas 100)\t: ";
+        cin >> kolom;
+
+        if (baris <= 0 || baris > 100 || kolom <= 0 || kolom > 100) {
+            cout << "Ukuran tidak valid" << endl;
+            return 0;
+        }
+
+        cout << "= Input nilai elemen =" << endl;
+        for (int i = 0; i < baris; i++) {
+            for (int j = 0; j < kolom; j++) {
+                cout << "Input Loker [Baris " << i + 1 << "][Kolom " << j + 1 << "] : ";
+                cin >> array2D[i][j];
+            }
+        }
+
+        int totalJumlah = 0;
+        int totalElemen = baris * kolom;
+
+        cout << "= Array 2D =" << endl;
+        for (int i = 0; i < baris; i++) {
+            for (int j = 0; j < kolom; j++) {
+                cout << array2D[i][j] << "\t";
+                totalJumlah += array2D[i][j];
+            }
+            cout << endl;
+        }
+        double rataRata = static_cast<double>(totalJumlah) / totalElemen;
+
+        cout << "== Hasil ==" << endl;
+        cout << "Total Jumlah Nilai\t: " << totalJumlah << endl;
+        cout << "Banyaknya Elemen\t: " << totalElemen << endl;
+        cout << "Nilai Rata-rata\t\t: " << rataRata << endl;
+    }
+
+
+    else {
+        int array3D[10][10][10]; 
+        int lapis, baris, kolom;
+
+        cout << "=== Array 3 Dimensi ===" << endl;
+        cout << "Masukkan jumlah lapis (batas 10)\t: ";
+        cin >> lapis;
+        cout << "Masukkan jumlah baris (batas 10)\t: ";
+        cin >> baris;
+        cout << "Masukkan jumlah kolom (batas 10)\t: ";
+        cin >> kolom;
+
+        if (lapis <= 0 || lapis > 10 || baris <= 0 || baris > 10 || kolom <= 0 || kolom > 10) {
+            cout << "Ukuran tidak valid" << endl;
+            return 0;
+        }
+
+        cout << "= Input nilai elemen =" << endl;
+        for (int i = 0; i < lapis; i++) {           
+            cout << "Mengisi lantai ke-" << i + 1 << endl;
+            for (int j = 0; j < baris; j++) {       
+                for (int k = 0; k < kolom; k++) {   
+                    cout << "Input Loker [Lantai " << i + 1 << "][Baris " << j + 1 << "][Kolom " << k + 1 << "] : ";
+                    cin >> array3D[i][j][k]; 
+                }
+            }
+        }
+
+        int totalJumlah = 0;
+        int totalElemen = lapis * baris * kolom;
+
+        cout << "= Array 3D =" << endl;
+        for (int i = 0; i < lapis; i++) {
+            cout << "[ LANTAI KE-" << i + 1 << " ]" << endl;
+            for (int j = 0; j < baris; j++) {
+                for (int k = 0; k < kolom; k++) {
+                    cout << array3D[i][j][k] << "\t";
+                    totalJumlah += array3D[i][j][k];  
+                }
+                cout << endl;
+            }
+            cout << endl; 
+        }
+        double rataRata = static_cast<double>(totalJumlah) / totalElemen;
+
+        cout << "== Hasil ==" << endl;
+        cout << "Total Jumlah Nilai\t: " << totalJumlah << endl;
+        cout << "Banyaknya Elemen\t: " << totalElemen << endl;
+        cout << "Nilai Rata-rata\t\t: " << rataRata << endl;
+    }
+    
+    return 0;
+}
