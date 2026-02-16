@@ -1,0 +1,39 @@
+#include <iostream>
+using namespace std;
+
+void VerifSegitiga(double a, double b, double c) {
+    if ((a + b <= c) || (a + c <= b) || (b + c <= a)) {
+        cout << "Keterangan\t\t: Sisi tersebut tidak dapat membentuk segitiga" << endl;
+    } 
+    else {
+        cout << "Keterangan\t\t: ";
+        if (a == b && b == c) {
+            cout << "Segitiga Sama Sisi" << endl;
+        }
+        else if (a == b || a == c || b == c) {
+            cout << "Segitiga Sama Kaki" << endl;
+        }
+        else if ((a * a + b * b == c * c) || (a * a + c * c == b * b) || (b * b + c * c == a * a)) {
+            cout << "Segitiga Siku-Siku" << endl;
+        }
+        else {
+            cout << "Segitiga Sembarang" << endl;
+        }
+    }
+}
+
+int main() {
+    double s1, s2, s3;
+    cout << "=== Klasifikasi Jenis Segitiga ===" << endl;
+    
+    cout << "Masukkan panjang Sisi 1\t: ";
+    cin >> s1;
+    cout << "Masukkan panjang Sisi 2\t: ";
+    cin >> s2;
+    cout << "Masukkan panjang Sisi 3\t: ";
+    cin >> s3;
+
+    VerifSegitiga(s1, s2, s3);
+
+    return 0;
+}

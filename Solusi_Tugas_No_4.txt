@@ -1,0 +1,56 @@
+#include <iostream>
+#include <limits>
+using namespace std;
+
+int main() {
+    int opsi;
+    int saldo = 500000; 
+    int* ptrSaldo = &saldo;
+    int hargaRumah1 = 250000;
+    int hargaRumah2 = 300000;
+
+    cout << "===========================" << endl;
+    cout << "==   MARKETSHOP RUMAH    ==" << endl;
+    cout << "===========================" << endl;
+    cout << "Saldo Anda\t: Rp " << saldo << endl;
+    cout << "---------------------------" << endl;
+    cout << "1. Rumah ABC 12\t: Rp " << hargaRumah1 << endl;
+    cout << "2. Rumah XYZ 7\t: Rp " << hargaRumah2 << endl;
+    cout << "3. Batal Beli (Keluar)" << endl;
+    cout << "---------------------------" << endl;
+
+    while(true) {
+        cout << "Pilih opsi (1/2/3)\t: ";
+        cin >> opsi;
+
+        if (cin.fail()) {
+            cout << "Input harus berupa angka" << endl;
+            cin.clear();
+            cin.ignore(numeric_limits<streamsize>::max(), '\n');
+        }
+        else if (opsi == 3) {
+            cout << "Transaksi dibatalkan. Terima kasih telah berkunjung" << endl;
+            return 0;
+        }
+        else if(opsi != 1 && opsi != 2) {
+            cout << "Input angka yang valid (1, 2, atau 3)" << endl; 
+        }
+        else {
+            break;
+        }
+    }
+    if (opsi == 1) {
+        cout << "Berhasil membeli Rumah ABC 12" << endl;
+        *ptrSaldo = *ptrSaldo - hargaRumah1; 
+    } 
+    else if (opsi == 2) {
+        cout << "Berhasil membeli Rumah XYZ 7" << endl;
+        *ptrSaldo = *ptrSaldo - hargaRumah2; 
+    }
+
+    cout << "== BUKTI TRANSAKSI  ==" << endl;
+    cout << "Sisa Saldo\t\t: Rp." << *ptrSaldo << endl;
+    cout << "Alamat memori saldo\t: " << ptrSaldo << endl;
+
+    return 0;
+}
